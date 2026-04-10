@@ -1,0 +1,8 @@
+<form action="/comments/upsert" role="form" method="post">
+  <input type="hidden" name="_csrf" value="{{_csrfToken}}">
+  <div>
+    <label for="comment_text">Comment</label>
+    <input type="text" id="comment_text" name="commentText">
+  </div>
+  <button type="submit" class="btn btn-primary">New Comment</button>
+</form>
