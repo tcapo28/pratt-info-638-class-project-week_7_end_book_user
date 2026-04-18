@@ -1,5 +1,10 @@
 <form action="/comments/upsert" role="form" method="post">
   <input type="hidden" name="_csrf" value="{{_csrfToken}}">
+    <div>
+  <input type="hidden" name="id" value="{{comment.id}}">
+  <input type="hidden" name="bookId" value="{{comment.bookId}}">
+  <input type="hidden" name="userEmail" value="{{comment.userEmail}}">
+    </div>
   <div>
     <label for="comment_text">Comment</label>
     <input type="text" id="comment_text" name="commentText">

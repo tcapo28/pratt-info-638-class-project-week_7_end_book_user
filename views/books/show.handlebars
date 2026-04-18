@@ -12,11 +12,6 @@
   genre: {{genre.genre}}
 </p>
 {{/if}}
-{{#if comment}}
-<p>
-{{comment.comment}}
-</p>
-{{/if}}
 {{#if currentUser}}
 <div>
   <form action="/books_users/upsert" role="form" method="post">
@@ -35,4 +30,25 @@
     <button type="submit">Submit</button>
   </form>
 </div>
+{{/if}}
+<div>
+<h1>Comments</h1>
+{{#each comments}}
+<div>
+  {{this.text}}<br>
+  By {{this.userEmail}}<br>
+  {{#if (eq @root.currentUser.email this.userEmail)}}
+  <a href="/comments/edit?id={{this.id}}">edit</a>
+  {{/if}}
+{{/each}}
+</div>
+  <div>{{#if currentUser}}
+<a href="/comments/form">New Comment</a><br>
+  <form action="/comments/upsert" role="form" method="post">
+    <input type="hidden" name="_csrf" value="{{_csrfToken}}">
+    <input type="hidden" name="bookId" value="{{bookId}}">
+    <input type="hidden" name="userEmail" value="{{currentUser.email}}">
+
+</div>
+
 {{/if}}
